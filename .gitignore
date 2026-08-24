@@ -1,0 +1,45 @@
+# Secret files
+.env
+.env.*
+!.env.example
+
+# Java / Spring Boot
+backend/target/
+backend/*.log
+*.class
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+nlp-services/.venv/
+nlp-services/venv/
+.pytest_cache/
+
+# React / Node
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+frontend/.cache/
+
+# VS Code / IntelliJ / Windows
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.pid
+coverage/
+tmp/
+temp/
+
+# Local Docker database storage, if created as a folder
+mongo-data/
+
+# Local Maven cache
+.m2/
+maven-home/
+running_protocalls.txt

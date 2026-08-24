@@ -1,0 +1,60 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: sentiment-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: sentiment_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - sentiment-network
+
+  nlp-service:
+    build: ./nlp-services
+    container_name: sentiment-nlp
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    networks:
+      - sentiment-network
+
+  backend:
+    build: ./backend
+    container_name: sentiment-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
+      NLP_SERVICE_URL: ${NLP_SERVICE_URL}
+      MAIL_USERNAME: ${MAIL_USERNAME}
+      MAIL_PASSWORD: ${MAIL_PASSWORD}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION}
+    depends_on:
+      - mongo
+      - nlp-service
+    networks:
+      - sentiment-network
+
+  frontend:
+    build: ./frontend
+    container_name: sentiment-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    networks:
+      - sentiment-network
+
+volumes:
+  mongo_data:
+
+networks:
+  sentiment-network:
+    driver: bridge

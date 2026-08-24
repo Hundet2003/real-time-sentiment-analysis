@@ -1,0 +1,10 @@
+fastapi==0.110.0
+uvicorn==0.28.0
+transformers==4.38.2
+torch==2.2.1
+nltk==3.8.1
+textblob==0.18.0.post0
+rake-nltk==1.0.6
+pydantic==2.6.3
+beautifulsoup4==4.12.3
+numpy==1.26.4
